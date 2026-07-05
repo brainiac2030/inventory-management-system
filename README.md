@@ -13,3 +13,11 @@ A Flask-based REST API for inventory management with OpenFoodFacts integration.
 2. `source venv/bin/activate`
 3. `pip install -r requirements.txt`
 4. `python app.py`
+
+# Inventory Management System
+
+## Installation
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
