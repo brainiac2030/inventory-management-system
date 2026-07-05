@@ -1,6 +1,12 @@
 from flask import Flask, jsonify, request
 import requests
 
+
+def reset_inventory():
+    global inventory, next_id
+    inventory.clear()
+    next_id = 1
+
 app = Flask(__name__)
 
 
