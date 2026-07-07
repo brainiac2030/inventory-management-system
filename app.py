@@ -14,7 +14,7 @@ inventory = []
 next_id = 1
 
 def fetch_from_openfoodfacts(query):
-    """Fetch real product data from OpenFoodFacts API"""
+    
     url = f"https://world.openfoodfacts.net/api/v2/product/{query}"
     try:
         response = requests.get(url, timeout=5)

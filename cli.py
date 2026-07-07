@@ -51,29 +51,43 @@ def delete_item(item_id):
         print(f"Error: {e}")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Inventory Management CLI")
-    subparsers = parser.add_subparsers(dest="command", required=True)
+    parser = argparse.ArgumentParser(
+        description="Inventory Management System - CLI Tool",
+        epilog="""Examples:
+  python cli.py add "Laptop" -q 5 -p 899.99
+  python cli.py add "Milk" -q 20 -p 3.99 -b 3017624010701
+  python cli.py list
+  python cli.py get 1"""
+    )
+    
+    subparsers = parser.add_subparsers(dest="command", required=True, help="Available commands")
 
-    subparsers.add_parser("list", help="List all items")
     
-    get_p = subparsers.add_parser("get", help="Get item by ID")
-    get_p.add_argument("id", type=int)
+    subparsers.add_parser("list", help="List all inventory items")
+
     
-    add_p = subparsers.add_parser("add", help="Add new item")
-    add_p.add_argument("name")
-    add_p.add_argument("-q", "--quantity", type=int, default=0)
-    add_p.add_argument("-p", "--price", type=float, default=0.0)
-    add_p.add_argument("-b", "--barcode", help="Barcode for OpenFoodFacts lookup")
+    get_p = subparsers.add_parser("get", help="Get details of a specific item")
+    get_p.add_argument("id", type=int, help="Item ID")
+
     
-    upd_p = subparsers.add_parser("update", help="Update item")
-    upd_p.add_argument("id", type=int)
-    upd_p.add_argument("-q", "--quantity", type=int)
-    upd_p.add_argument("-p", "--price", type=float)
+    add_p = subparsers.add_parser("add", help="Add a new item to inventory")
+    add_p.add_argument("name", help="Product name")
+    add_p.add_argument("-q", "--quantity", type=int, default=0, help="Quantity in stock")
+    add_p.add_argument("-p", "--price", type=float, default=0.0, help="Price per unit")
+    add_p.add_argument("-b", "--barcode", help="Barcode for OpenFoodFacts lookup (optional)")
+
     
-    del_p = subparsers.add_parser("delete", help="Delete item")
-    del_p.add_argument("id", type=int)
+    upd_p = subparsers.add_parser("update", help="Update quantity or price of an item")
+    upd_p.add_argument("id", type=int, help="Item ID")
+    upd_p.add_argument("-q", "--quantity", type=int, help="New quantity")
+    upd_p.add_argument("-p", "--price", type=float, help="New price")
+
+    
+    del_p = subparsers.add_parser("delete", help="Delete an item")
+    del_p.add_argument("id", type=int, help="Item ID")
 
     args = parser.parse_args()
+    
 
     if args.command == "list":
         get_inventory()
